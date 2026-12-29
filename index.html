@@ -50744,7 +50744,9 @@ void main() {
     }
   }
   var days = [];
+  var opened = 0;
   function nextTime() {
+    if (opened++ < 2) return setTime("day");
     if (!days.length) {
       days = Object.keys(TIMES);
       for (let i = 2; i > 0; i--) {
