@@ -51262,6 +51262,9 @@ void main() {
   document.addEventListener("contextmenu", (e) => e.preventDefault());
   var touch = matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 0 && innerWidth < 900;
   document.body.classList.toggle("touch", touch);
+  var UA = navigator.userAgent;
+  var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1 || !/Windows|CrOS/.test(UA) && matchMedia("(pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches;
+  $("#go").hidden = mobile;
   var G = { mode: "load", two: true, flip: true, paused: false, t: 0, time: 0, cars: [], names: ["", ""] };
   try {
     G.flip = localStorage.lprFlip !== "0";
@@ -52098,6 +52101,7 @@ void main() {
   }
   var OVER = ["#menu", "#end", "#pause", "#name", "#board"];
   function newRace(two = G.two) {
+    two = two && !mobile;
     nextTime();
     helper.hide();
     ufo.reset();
